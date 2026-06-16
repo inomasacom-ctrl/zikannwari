@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1週間の時計 — 子ども用スケジュール</title>
+  <meta name="description" content="24時間の円グラフ（まる時計）に1週間の予定を入れて、ねる時間をまもる子ども用スケジュールツール。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>1週間の時計</h1>
+      <p>まる（24時間）に予定を入れて、ねる時間をまもろう</p>
+    </header>
+
+    <!-- 曜日タブ（週ぜんたいの すいみん時間も表示） -->
+    <div class="days noprint" id="days"></div>
+
+    <div class="layout">
+      <!-- 左：時計 + すいみん -->
+      <div class="card clockcard">
+        <div class="daytitle" id="daytitle"></div>
+        <svg class="clock" viewBox="0 0 400 400" id="clock"></svg>
+        <div class="status" id="status"></div>
+        <div class="goal noprint">
+          <label for="goal">めざす すいみん時間</label>
+          <div class="row">
+            <input type="range" id="goal" min="7" max="11" step="0.5" value="9">
+            <span class="val" id="goalval">9.0時間</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：予定の追加 -->
+      <div class="card noprint">
+        <h2>よていを ついか する</h2>
+        <div class="field">
+          <span>なにをする？</span>
+          <div class="cats" id="cats"></div>
+        </div>
+        <div class="field">
+          <span>じゆうに かく（くうらんでもOK）</span>
+          <input type="text" id="label" placeholder="れい：ピアノ、サッカー…">
+        </div>
+        <div class="field">
+          <span>なんじから なんじまで？</span>
+          <div class="times">
+            <select id="start"></select>
+            <span class="arrow">→</span>
+            <select id="end"></select>
+          </div>
+        </div>
+        <button class="btn" id="add">＋ ついか する</button>
+
+        <!-- コピー機能：曜日はほぼ固定なので一括コピー -->
+        <div class="copybox">
+          <span class="copylabel">いまの曜日を コピー：</span>
+          <div class="copybtns">
+            <button class="mini-btn" data-copy="weekday">平日へ</button>
+            <button class="mini-btn" data-copy="weekend">週末へ</button>
+            <button class="mini-btn" data-copy="all">ぜんぶへ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 予定リスト -->
+    <div class="card listcard">
+      <h2 id="listtitle">きょうの よてい</h2>
+      <div class="warn noprint" id="overlapwarn" hidden>⚠ かさなっている時間があります（下の黄色い予定）</div>
+      <div class="totalbar" id="totals"></div>
+      <ul class="items" id="list"></ul>
+      <div class="footer-actions noprint">
+        <button class="btn ghost" id="print">🖨 この曜日を印刷</button>
+        <button class="btn ghost" id="printweek">🖨 週まとめを印刷</button>
+        <button class="btn ghost" id="resetday">この曜日をけす</button>
+      </div>
+    </div>
+
+    <!-- 設定・同期・バックアップ -->
+    <div class="card setcard noprint">
+      <h2>せってい・どうき</h2>
+
+      <div class="syncrow">
+        <span class="syncdot" id="syncdot"></span>
+        <span class="syncstatus" id="syncstatus">ローカル保存のみ</span>
+      </div>
+
+      <div class="field" id="syncfields">
+        <span>家族コード（同じコードを入れた端末どうしで自動どうき）</span>
+        <div class="syncinput">
+          <input type="text" id="famcode" placeholder="れい：tanaka-7Q2k" autocomplete="off">
+          <button class="mini-btn" id="makecode">作る</button>
+        </div>
+        <div class="copybtns" style="margin-top:8px">
+          <button class="mini-btn" id="connect">つなぐ</button>
+          <button class="mini-btn" id="disconnect">切る</button>
+        </div>
+        <p class="hint" id="synchint"></p>
+      </div>
+
+      <div class="field">
+        <span>バックアップ（サーバー不要・どの端末でもOK）</span>
+        <div class="copybtns">
+          <button class="mini-btn" id="export">書き出す（保存）</button>
+          <label class="mini-btn filelabel">読み込む（復元）
+            <input type="file" id="importfile" accept="application/json" hidden>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <footer class="credit noprint">1週間の時計 · まる時計スケジュール</footer>
+  </div>
+
+  <!-- 週まとめ印刷用（ふだんは非表示） -->
+  <div id="weeksheet">
+    <h2 class="wstitle">1週間の よてい</h2>
+    <div class="weekgrid" id="weekgrid"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
