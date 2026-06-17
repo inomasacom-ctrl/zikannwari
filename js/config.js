@@ -1,17 +1,10 @@
-/* =========================================================
-   クラウド同期の設定（任意）
-   ---------------------------------------------------------
-   端末をまたいで予定を同期したいときだけ設定します。
-   Firebase コンソールで作った Web アプリの firebaseConfig を
-   下に貼り付けてください（README の手順を参照）。
-
-   ここを空のままにすると、自動的にこの端末のローカル保存
-   （localStorage）だけで動きます。バックアップの書き出し／
-   読み込みは設定なしでも使えます。
-   ========================================================= */
 window.FIREBASE_CONFIG = {
-  // apiKey: "AIza...............",
-  // authDomain: "your-project.firebaseapp.com",
-  // projectId: "your-project",
-  // appId: "1:................:web:............",
+  apiKey: "AIzaSyDwOX3tO5HM1u4IzClGYx9U0LmXw78YZgY",
+  authDomain: "yuitozikannwari.firebaseapp.com",
+  databaseURL: "https://yuitozikannwari-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "yuitozikannwari",
+  storageBucket: "yuitozikannwari.firebasestorage.app",
+  messagingSenderId: "435019928172",
+  appId: "1:435019928172:web:d90559ca3ab42f1bd77e49",
+  measurementId: "G-14GNZKXBGN",
 };
